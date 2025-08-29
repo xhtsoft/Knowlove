@@ -25,7 +25,7 @@ public class KnowloveAppRagCloudAdvisorConfig {
         DashScopeApi dashScopeApi = new DashScopeApi(dashScopeApiKey);
         DashScopeDocumentRetriever dashScopeDocumentRetriever = new DashScopeDocumentRetriever(dashScopeApi,
                 DashScopeDocumentRetrieverOptions.builder()
-                        .withIndexName("knowlove")
+                        .withIndexName("知爱-AI超级恋爱导师")
                         .build());
         return RetrievalAugmentationAdvisor.builder()
                 .documentRetriever(dashScopeDocumentRetriever)

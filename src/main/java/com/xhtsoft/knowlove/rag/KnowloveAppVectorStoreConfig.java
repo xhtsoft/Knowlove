@@ -17,10 +17,16 @@ public class KnowloveAppVectorStoreConfig {
     @Resource
     private KnowloveAppDocumentLoader knowloveAppDocumentLoader;
 
+    @Resource
+    private MyTokenTextSplitter myTokenTextSplitter;
+
     @Bean
     VectorStore KnowloveAppVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
         SimpleVectorStore vectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel).build();
+        // 加载文档
         List<Document> documents = knowloveAppDocumentLoader.loadMarkdown();
+        // 切分文档
+        // List<Document> splitDocuments = myTokenTextSplitter.splitCustomized(documents);
         vectorStore.add(documents);
         return vectorStore;
     }
